@@ -589,12 +589,16 @@ class DiscordWebSocket:
             self.sequence = msg['s']
             self.session_id = data['session_id']
             self.gateway = yarl.URL(data['resume_gateway_url'])
-            _log.info('Shard ID %s has connected to Gateway (Session ID: %s).', self.shard_id, self.session_id)
+            REDACTED = "[REDACTED]"
+            _log.info('Shard ID %s has connected to Gateway (Session ID: %s).', self.shard_id, REDACTED)
+            # _log.info('Shard ID %s has connected to Gateway (Session ID: %s).', self.shard_id, self.session_id)
 
         elif event == 'RESUMED':
             # pass back the shard ID to the resumed handler
+            REDACTED = "[REDACTED]"
             data['__shard_id__'] = self.shard_id
-            _log.info('Shard ID %s has successfully RESUMED session %s.', self.shard_id, self.session_id)
+            _log.info('Shard ID %s has successfully RESUMED session %s.', self.shard_id, REDACTED)
+            # _log.info('Shard ID %s has successfully RESUMED session %s.', self.shard_id, self.session_id)
 
         try:
             func = self._discord_parsers[event]
